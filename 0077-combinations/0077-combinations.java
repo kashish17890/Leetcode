@@ -9,7 +9,7 @@ class Solution {
             if(visited[i]) continue;
             ans.add(i);
             visited[i]=true;
-            solve(list,ans,k,n,i+1,visited);
+            solve(list,ans,k,n,i,visited);
             ans.remove(ans.size()-1);
             visited[i]=false;
         }
