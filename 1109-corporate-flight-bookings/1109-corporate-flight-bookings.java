@@ -1,15 +1,16 @@
 class Solution {
-    public int[] corpFlightBookings(int[][] arr, int n) {
+    public int[] corpFlightBookings(int[][] bookings, int n) {
+        int[] ans=new int[n];
         int[] diff=new int[n+1];
-        for(int i=0;i<arr.length;i++){
-            int l=arr[i][0];
-            int r=arr[i][1];
-            int t=arr[i][2];
-            diff[l]+=t;
-            if(r<n) diff[r+1]-=t;
+        for(int i=0;i<bookings.length;i++){
+            int startF=bookings[i][0];
+            int endF=bookings[i][1];
+            int seats=bookings[i][2];
+
+            diff[startF]+=seats;
+            if(endF<n) diff[endF+1]-=seats;
         }
         int sum=0;
-        int[] ans=new int[n];
         for(int i=1;i<=n;i++){
             sum+=diff[i];
             ans[i-1]=sum;
